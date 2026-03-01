@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History - Campus Cash</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header auth-header">
+            <h2><i class="fas fa-history"></i> History</h2>
+            <a href="dashboard.html" class="btn btn-small">Back to Home</a>
+        </div>
+
+        <div id="loading" class="text-center">Loading history...</div>
+
+        <div id="history-list" class="hidden">
+            <!-- Dynamic Content Here -->
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db } from "./firebase-config.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+        import { ref, get, query, orderByChild } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            try {
+                const requestsRef = ref(db, 'requests');
+                // We can't easily filter by two fields (requesterId OR accepterId) in simple Firebase query without cloud functions or client-side filtering.
+                // For this scale, client-side filtering is fine.
+                const snapshot = await get(requestsRef);
+
+                if (!snapshot.exists()) {
+                    renderEmpty();
+                    return;
+                }
+
+                const allRequests = snapshot.val();
+                const myHistory = [];
+
+                Object.entries(allRequests).forEach(([key, data]) => {
+                    if (data.status === 'Accepted' && (data.requesterId === user.uid || data.accepterId === user.uid)) {
+                        myHistory.push({ id: key, ...data });
+                    }
+                });
+
+                if (myHistory.length === 0) {
+                    renderEmpty();
+                    return;
+                }
+
+                // Sort by timestamp descending
+                myHistory.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                renderHistory(myHistory, user.uid);
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById('loading').innerText = "Error loading history.";
+            }
+        });
+
+        function renderEmpty() {
+            document.getElementById('loading').classList.add('hidden');
+            const container = document.getElementById('history-list');
+            container.classList.remove('hidden');
+            container.innerHTML = '<p class="text-center text-muted">No transaction history found.</p>';
+        }
+
+        function renderHistory(items, myUid) {
+            const container = document.getElementById('history-list');
+            document.getElementById('loading').classList.add('hidden');
+            container.classList.remove('hidden');
+
+            container.innerHTML = '';
+
+            items.forEach(item => {
+                const isRequester = item.requesterId === myUid;
+                // If I am requester, I Received money. If I am accepter, I Sent money (technically "gave" cash).
+                // Logic: 
+                // Requester asks for cash -> Accepter gives cash.
+                // So Requester GETS cash (Received). Accepter GIVES cash (Sent).
+
+                const type = isRequester ? 'Received' : 'Sent';
+                const typeClass = isRequester ? 'type-received' : 'type-sent';
+                const partnerName = isRequester ? item.accepterName : item.requesterName;
+                const dateStart = new Date(item.timestamp).toLocaleDateString();
+                const timeStart = new Date(item.timestamp).toLocaleTimeString();
+
+                const el = document.createElement('div');
+                el.className = 'history-card';
+                el.onclick = () => window.location.href = `transaction_details.html?requestId=${item.id}`;
+                el.style.cursor = 'pointer';
+
+                el.innerHTML = `
+                    <div>
+                        <div class="history-type ${typeClass}">${type}</div>
+                        <div class="history-partner">${partnerName}</div>
+                        <div class="history-date">${dateStart} ${timeStart}</div>
+                    </div>
+                    <div class="history-amount">
+                        ₹${item.amount}
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+        }
+    </script>
+</body>
+
+</html>

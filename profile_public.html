@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Profile - Campus Cash Exchange</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container container-dashboard">
+        <!-- Minimal Header -->
+        <div class="dashboard-header"
+            style="justify-content: flex-start; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem; gap: 1rem;">
+            <a href="javascript:history.back()"
+                style="color: var(--text-primary); text-decoration: none; font-size: 1.2rem;"><i
+                    class="fas fa-arrow-left"></i></a>
+            <h2 style="font-size: 1.25rem; color: var(--text-primary); margin: 0; font-weight: 700;"><span
+                    id="profile-username">User Profile</span></h2>
+        </div>
+
+        <!-- Profile Information Card -->
+        <div class="card profile-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- Top Section: Avatar & Bio Details -->
+            <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                <!-- Avatar -->
+                <div class="profile-avatar-container" style="flex-shrink: 0;">
+                    <img id="profile-img" src="" alt="Profile Picture" class="profile-avatar">
+                </div>
+
+                <!-- Bio Info -->
+                <div style="flex: 1;">
+                    <h3 id="profile-fullname" class="bio-name" style="font-size: 1.4rem; margin-bottom: 0.25rem;">
+                        Loading...</h3>
+                    <p id="profile-bio-text"
+                        style="font-size: 0.95rem; color: var(--text-primary); margin-top: 0.25rem; margin-bottom: 0.75rem; font-style: italic; line-height: 1.4;">
+                        No bio added yet.</p>
+
+                    <div class="bio-details" style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                        <i class="fas fa-graduation-cap" style="width: 20px;"></i> Branch: <span
+                            id="profile-branch">--</span> | Year: <span id="profile-year">--</span><br>
+                        <!-- Mobile number visible only to friends (handled in JS) -->
+                        <div id="mobile-container" style="display: none;"><i class="fas fa-phone"
+                                style="width: 20px;"></i> Mobile: <span id="profile-mobile">--</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats: Helped & Friends -->
+            <div class="profile-stats"
+                style="justify-content: flex-start; gap: 2.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                <div class="stat-box" style="text-align: center;">
+                    <span class="stat-number" id="requests-accepted">0</span>
+                    <span class="stat-label">Helped</span>
+                </div>
+                <div class="stat-box" style="text-align: center;">
+                    <span class="stat-number" id="friends-count">0</span>
+                    <span class="stat-label">Friends</span>
+                </div>
+                <!-- Show Score removed for public view, or can keep the button but make it static: -->
+                <div class="stat-box" style="text-align: center;">
+                    <span class="stat-number" id="user-score">0</span>
+                    <span class="stat-label">Score</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Requests Dashboard Section -->
+        <h4 class="mt-4 mb-2" style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 1rem;">Active
+            Requests</h4>
+        <div id="active-requests-feed" style="margin-bottom: 2rem;">
+            <!-- Requests injected here -->
+            <p id="no-requests-text" class="text-center text-muted">No active requests.</p>
+        </div>
+
+        <!-- Feedback & Ratings Card -->
+        <div id="feedback-section-container" class="card mt-4" style="margin-bottom: 2rem;">
+            <!-- Average Rating -->
+            <div
+                style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.2rem; margin: 0; color: var(--text-primary);"><i class="fas fa-star"
+                        style="color: #FFD700; margin-right: 0.5rem;"></i> Average Rating</h3>
+                <div
+                    style="display: flex; align-items: center; justify-content: center; gap: 0.4rem; background: var(--bg-color); padding: 0.5rem 1rem; border-radius: var(--radius-pill); border: 1px solid var(--border-color);">
+                    <span id="user-rating-avg"
+                        style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">0.0</span>
+                    <i class="fas fa-star" style="color: #FFD700; font-size: 1rem;"></i>
+                </div>
+            </div>
+
+            <!-- Recent Feedback -->
+            <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--text-primary);"><i
+                    class="fas fa-comment-dots" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Recent
+                Feedback</h3>
+            <div id="feedback-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                <p id="no-feedback-text" class="text-center text-muted">No feedback received yet.</p>
+                <!-- Feedback items injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="public_profile.js"></script>
+</body>
+
+</html>

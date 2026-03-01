@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Cash Exchange - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Login Form -->
+        <div id="login-card" class="auth-card" style="text-align: center; max-width: 440px; border-radius: 20px;">
+            <div class="auth-header" style="margin-bottom: 2.5rem;">
+                <h1 style="font-size: 2rem; color: var(--text-primary); margin-bottom: 0.5rem; letter-spacing: -0.5px;">
+                    Cash Connection</h1>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">Connect & exchange cash on campus.</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group" style="text-align: left;">
+                    <label for="login-mobile"
+                        style="color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">Mobile
+                        Number</label>
+                    <input type="tel" id="login-mobile" placeholder="Enter mobile number" required>
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label for="login-password"
+                        style="color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required>
+                </div>
+
+                <button type="submit" class="btn"
+                    style="margin-top: 0.5rem; border-radius: var(--radius-pill);">Login</button>
+
+                <!-- Secondary Action Option Added Per Mockup -->
+                <div
+                    style="margin: 1.5rem 0; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                    <span style="height: 1px; background: var(--border-color); flex-grow: 1;"></span>
+                    <span style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 500;">OR</span>
+                    <span style="height: 1px; background: var(--border-color); flex-grow: 1;"></span>
+                </div>
+
+                <button type="button" class="btn"
+                    style="background-color: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-pill);"><i
+                        class="fab fa-google"></i> Continue with Google</button>
+            </form>
+
+            <div class="toggle-text" style="margin-top: 2rem; color: var(--text-secondary); font-size: 0.9rem;">
+                Don't have an account? <a href="#" id="show-register"
+                    style="font-weight: 600; color: var(--primary-color);">Register here</a>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <!-- Register Form -->
+        <div id="register-card" class="auth-card hidden"
+            style="text-align: center; max-width: 440px; border-radius: 20px;">
+            <div class="auth-header" style="margin-bottom: 2.5rem;">
+                <h2
+                    style="font-size: 1.7rem; color: var(--text-primary); margin-bottom: 0.5rem; letter-spacing: -0.5px;">
+                    <i class="fas fa-user-plus" style="color: var(--primary-color);"></i> Join Us</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">Create your student account.</p>
+            </div>
+            <form id="register-form">
+                <form id="register-form">
+                    <div class="form-group" style="text-align: left;">
+                        <label for="reg-name"
+                            style="color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">Full
+                            Name</label>
+                        <input type="text" id="reg-name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="reg-pic"
+                            style="color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">Profile
+                            Picture</label>
+                        <input type="file" id="reg-pic" accept="image/*" class="form-control"
+                            style="padding: 0.5rem 1rem;">
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="reg-mobile"
+                            style="color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">Mobile
+                            Number</label>
+                        <input type="tel" id="reg-mobile" placeholder="Used as Login ID" required>
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="reg-number"
+                            style="color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">Register
+                            Number</label>
+                        <input type="text" id="reg-number" placeholder="College Register No." required>
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="reg-password"
+                            style="color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">Password</label>
+                        <input type="password" id="reg-password" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="reg-branch"
+                            style="color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">Branch</label>
+                        <select id="reg-branch" required>
+                            <option value="" disabled selected>Select Branch</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="MECH">MECH</option>
+                            <option value="CIVIL">CIVIL</option>
+                            <option value="EEE">EEE</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="text-align: left;">
+                        <label for="reg-year"
+                            style="color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">Year</label>
+                        <select id="reg-year" required>
+                            <option value="" disabled selected>Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn"
+                        style="margin-top: 1rem; border-radius: var(--radius-pill);">Register</button>
+                </form>
+                <div class="toggle-text" style="margin-top: 2rem; color: var(--text-secondary); font-size: 0.9rem;">
+                    Already have an account? <a href="#" id="show-login"
+                        style="font-weight: 600; color: var(--primary-color);">Login here</a>
+                </div>
+        </div>
+    </div>
+
+    <!-- App Logic -->
+    <script type="module" src="app.js"></script>
+    <script>
+        // Simple toggle logic for UI before app.js loads
+        document.getElementById('show-register').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('login-card').classList.add('hidden');
+            document.getElementById('register-card').classList.remove('hidden');
+        });
+
+        document.getElementById('show-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('register-card').classList.add('hidden');
+            document.getElementById('login-card').classList.remove('hidden');
+        });
+    </script>
+</body>
+
+</html>

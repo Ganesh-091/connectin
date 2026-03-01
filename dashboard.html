@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Campus Cash Exchange</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Overlay for Side Menu -->
+    <div id="menu-overlay" class="menu-overlay"></div>
+
+    <!-- Side Menu -->
+    <nav id="side-menu" class="side-menu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button id="close-menu-btn" class="close-menu-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="menu-links">
+            <li><a href="dashboard.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="analytics.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="profile.html"><i class="fas fa-star"></i> Score</a></li>
+            <li><a href="history.html"><i class="fas fa-history"></i> History</a></li>
+        </ul>
+        <div class="menu-logout">
+            <button id="logout-btn" class="btn w-full"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="container container-dashboard">
+        <!-- Minimal Header -->
+        <div class="dashboard-header"
+            style="justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <button id="open-menu-btn" class="menu-btn" style="margin-right: 0;"><i
+                        class="fas fa-bars"></i></button>
+                <h2 style="font-size: 1.25rem; color: var(--text-primary); margin: 0; font-weight: 700;">Cash Connection
+                </h2>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <i class="far fa-bell" style="font-size: 1.2rem; color: var(--text-secondary); cursor: pointer;"></i>
+                <a href="profile.html"><i class="far fa-user-circle"
+                        style="font-size: 1.4rem; color: var(--primary-color);"></i></a>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+            <h3 style="font-size: 1.1rem; color: var(--text-primary);">Hello, <span id="user-name">Student</span> 👋
+            </h3>
+        </div>
+
+        <!-- Section: Request Cash Form (Always Visible Focus) -->
+        <div id="request-cash-section" class="content-section" style="margin-bottom: 2rem;">
+            <div class="auth-card" style="padding: 1.5rem; border-radius: var(--radius-md);">
+                <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 1rem;"><i
+                        class="fas fa-hand-holding-usd" style="color: var(--primary-color);"></i> Need Cash?</h3>
+                <form id="request-form">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <input type="number" id="req-amount" placeholder="Amount Required (₹)" required min="1"
+                            style="background-color: var(--bg-body); border-radius: var(--radius-xs);">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <textarea id="req-message" rows="2" placeholder="e.g. Need cash for canteen, will GPay"
+                            style="background-color: var(--bg-body);"></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="border-radius: var(--radius-pill);">Request Cash</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Section: Active Requests Feed -->
+        <div id="active-requests-section" class="content-section">
+            <div class="section-title" style="border-bottom: none; margin-bottom: 0.5rem;">
+                <h3 style="font-size: 1.1rem; color: var(--text-primary);">Campus Requests</h3>
+                <span class="status-badge status-pending"
+                    style="background-color: var(--primary-light); color: var(--primary-color);">Live Feed</span>
+            </div>
+            <div id="active-requests-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                <p class="text-muted text-center mt-2">Loading active requests...</p>
+            </div>
+        </div>
+
+        <!-- Section: My Requests -->
+        <div id="my-requests-section" class="content-section hidden">
+            <div class="section-title">
+                <h3>My Requests</h3>
+            </div>
+            <div id="my-requests-list">
+                <p class="text-muted text-center mt-2">Loading your requests...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- App Logic -->
+    <script type="module" src="app.js"></script>
+
+    <!-- Side Menu Toggle Logic -->
+    <script>
+        const openBtn = document.getElementById('open-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const sideMenu = document.getElementById('side-menu');
+        const overlay = document.getElementById('menu-overlay');
+
+        function openMenu() {
+            sideMenu.classList.add('open');
+            overlay.classList.add('open');
+        }
+
+        function closeMenu() {
+            sideMenu.classList.remove('open');
+            overlay.classList.remove('open');
+        }
+
+        if (openBtn) openBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Campus Cash Exchange</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Overlay for Side Menu -->
+    <div id="menu-overlay" class="menu-overlay"></div>
+
+    <!-- Side Menu -->
+    <nav id="side-menu" class="side-menu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button id="close-menu-btn" class="close-menu-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="menu-links">
+            <li><a href="dashboard.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="analytics.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="profile.html"><i class="fas fa-star"></i> Score</a></li>
+            <li><a href="history.html"><i class="fas fa-history"></i> History</a></li>
+        </ul>
+        <div class="menu-logout">
+            <button id="logout-btn" class="btn w-full"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="container container-dashboard">
+        <!-- Minimal Header -->
+        <div class="dashboard-header"
+            style="justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <button id="open-menu-btn" class="menu-btn" style="margin-right: 0;"><i
+                        class="fas fa-bars"></i></button>
+                <h2 style="font-size: 1.25rem; color: var(--text-primary); margin: 0; font-weight: 700;"><span
+                        id="profile-username">User Profile</span></h2>
+            </div>
+            <a href="dashboard.html" style="color: var(--text-secondary); text-decoration: none;"><i
+                    class="fas fa-times" style="font-size: 1.2rem;"></i></a>
+        </div>
+
+        <!-- Profile Information Card -->
+        <div class="card profile-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- Top Section: Avatar & Bio Details -->
+            <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+                <!-- Avatar -->
+                <div class="profile-avatar-container" style="flex-shrink: 0;">
+                    <img id="profile-img" src="" alt="Profile Picture" class="profile-avatar">
+                </div>
+
+                <!-- Bio Info -->
+                <div style="flex: 1;">
+                    <h3 id="profile-fullname" class="bio-name" style="font-size: 1.4rem; margin-bottom: 0.25rem;">
+                        Loading...</h3>
+                    <p id="profile-bio-text"
+                        style="font-size: 0.95rem; color: var(--text-primary); margin-top: 0.25rem; margin-bottom: 0.75rem; font-style: italic; line-height: 1.4;">
+                        No bio added yet.</p>
+
+                    <div class="bio-details" style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                        <i class="fas fa-id-card" style="width: 20px;"></i> Reg No: <span id="profile-reg">--</span><br>
+                        <i class="fas fa-graduation-cap" style="width: 20px;"></i> Branch: <span
+                            id="profile-branch">--</span> | Year: <span id="profile-year">--</span><br>
+                        <i class="fas fa-phone" style="width: 20px;"></i> Mobile: <span id="profile-mobile">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats: Helped & Friends -->
+            <div class="profile-stats"
+                style="justify-content: flex-start; gap: 2.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                <div class="stat-box" style="text-align: center;">
+                    <span class="stat-number" id="requests-accepted">0</span>
+                    <span class="stat-label">Helped</span>
+                </div>
+                <div class="stat-box" id="toggle-friends-btn" style="cursor: pointer; text-align: center;">
+                    <span class="stat-number" id="friends-count">0</span>
+                    <span class="stat-label">Friends</span>
+                </div>
+            </div>
+
+            <!-- Actions: Edit Info & Show Score -->
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                <button id="edit-info-btn" class="btn btn-secondary"
+                    style="border-radius: var(--radius-pill); font-size: 0.9rem; padding: 0.5rem 1.25rem; width: auto; font-weight: 500;"><i
+                        class="fas fa-edit"></i> Edit Info</button>
+                <button id="show-score-btn" class="btn"
+                    style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); color: #000; font-size: 0.9rem; padding: 0.5rem 1.25rem; border-radius: var(--radius-pill); width: auto; font-weight: 600; box-shadow: var(--shadow-sm);"><i
+                        class="fas fa-star" style="color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.2);"></i> Show
+                    Score</button>
+            </div>
+        </div>
+
+        <!-- Friends List Section -->
+        <div id="friends-section-container" class="friends-section mt-4 hidden">
+            <h4 class="mt-4 mb-2" style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 1rem;">My Friends
+            </h4>
+            <div id="friends-list" class="friends-list"
+                style="display: flex; overflow-x: auto; gap: 1rem; padding-bottom: 0.5rem;">
+                <!-- Friend items rendered here -->
+                <p class="text-muted" style="font-size: 0.9rem; color: var(--text-secondary);" id="no-friends-text">Help
+                    friends to appear here!</p>
+            </div>
+        </div>
+
+        <!-- Feedback & Ratings Card -->
+        <div id="feedback-section-container" class="card mt-4" style="margin-bottom: 2rem;">
+            <!-- Average Rating -->
+            <div
+                style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.2rem; margin: 0; color: var(--text-primary);"><i class="fas fa-star"
+                        style="color: #FFD700; margin-right: 0.5rem;"></i> Average Rating</h3>
+                <div
+                    style="display: flex; align-items: center; justify-content: center; gap: 0.4rem; background: var(--bg-color); padding: 0.5rem 1rem; border-radius: var(--radius-pill); border: 1px solid var(--border-color);">
+                    <span id="user-rating-avg"
+                        style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">0.0</span>
+                    <i class="fas fa-star" style="color: #FFD700; font-size: 1rem;"></i>
+                </div>
+            </div>
+
+            <!-- Recent Feedback -->
+            <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--text-primary);"><i
+                    class="fas fa-comment-dots" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Recent
+                Feedback</h3>
+            <div id="feedback-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                <p id="no-feedback-text" class="text-center text-muted">No feedback received yet.</p>
+                <!-- Feedback items injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal Overlay -->
+    <div id="edit-profile-overlay"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 2999; visibility: hidden; opacity: 0; transition: all 0.3s ease;">
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="card"
+        style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -40%) scale(0.95); z-index: 3000; width: 90%; max-width: 400px; visibility: hidden; opacity: 0; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="margin: 0;">Edit Profile</h3>
+            <button id="close-edit-modal-btn"
+                style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-secondary);"><i
+                    class="fas fa-times"></i></button>
+        </div>
+
+        <form id="edit-profile-form" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="edit-name" placeholder="E.g., John Doe" required>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Branch</label>
+                    <input type="text" id="edit-branch" placeholder="E.g., CSE">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Year</label>
+                    <input type="text" id="edit-year" placeholder="E.g., 2">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Bio</label>
+                <textarea id="edit-bio" rows="3" placeholder="Write a short bit about yourself..."
+                    style="width: 100%; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.75rem; font-family: var(--font-body); resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn w-full mt-2" style="border-radius: var(--radius-pill);">Save
+                Changes</button>
+        </form>
+    </div>
+
+    <!-- Separate Score Modal Overlay -->
+    <div id="score-overlay"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 2999; visibility: hidden; opacity: 0; transition: all 0.3s ease;">
+    </div>
+
+    <!-- Separate Score Display Section (Centered Modal) -->
+    <div id="score-display-section" class="score-card">
+        <button id="close-score-btn"
+            style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: #000; font-size: 1.2rem; cursor: pointer; opacity: 0.7;"><i
+                class="fas fa-times"></i></button>
+        <div class="score-amount" id="user-score">0</div>
+        <div class="score-label">Total Score</div>
+    </div>
+
+    </div>
+
+    <!-- App Logic for Profile -->
+    <script type="module" src="profile.js"></script>
+
+    <!-- Toggle Logic for Score and Friends -->
+    <script>
+        const showScoreBtn = document.getElementById('show-score-btn');
+        const scoreSection = document.getElementById('score-display-section');
+        const scoreOverlay = document.getElementById('score-overlay');
+        const closeScoreBtn = document.getElementById('close-score-btn');
+
+        function openScoreModal() {
+            scoreSection.classList.add('show');
+            scoreOverlay.style.visibility = 'visible';
+            scoreOverlay.style.opacity = '1';
+        }
+
+        function closeScoreModal() {
+            scoreSection.classList.remove('show');
+            scoreOverlay.style.visibility = 'hidden';
+            scoreOverlay.style.opacity = '0';
+        }
+
+        if (showScoreBtn && scoreSection && scoreOverlay) {
+            showScoreBtn.addEventListener('click', openScoreModal);
+            scoreOverlay.addEventListener('click', closeScoreModal);
+            if (closeScoreBtn) closeScoreBtn.addEventListener('click', closeScoreModal);
+        }
+
+        const toggleFriendsBtn = document.getElementById('toggle-friends-btn');
+        const friendsSection = document.getElementById('friends-section-container');
+
+        if (toggleFriendsBtn && friendsSection) {
+            toggleFriendsBtn.addEventListener('click', () => {
+                if (friendsSection.classList.contains('hidden')) {
+                    friendsSection.classList.remove('hidden');
+                } else {
+                    friendsSection.classList.add('hidden');
+                }
+            });
+        }
+
+        // Side Menu Logic
+        const openMenuBtn = document.getElementById('open-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const sideMenu = document.getElementById('side-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+
+        if (openMenuBtn && closeMenuBtn && sideMenu && menuOverlay) {
+            openMenuBtn.addEventListener('click', () => {
+                sideMenu.classList.add('open');
+                menuOverlay.classList.add('open');
+            });
+
+            closeMenuBtn.addEventListener('click', () => {
+                sideMenu.classList.remove('open');
+                menuOverlay.classList.remove('open');
+            });
+
+            menuOverlay.addEventListener('click', () => {
+                sideMenu.classList.remove('open');
+                menuOverlay.classList.remove('open');
+            });
+        }
+    </script>
+</body>
+
+</html>

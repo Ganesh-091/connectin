@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firestore Debug Test</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 2rem;
+            background: #f0f0f0;
+        }
+
+        #status {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        #log {
+            background: white;
+            padding: 1rem;
+            border: 1px solid #ccc;
+            min-height: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔥 Firestore Connection Test</h1>
+    <div id="status">Initializing...</div>
+    <pre id="log"></pre>
+
+    <script type="module">
+        import { db } from "./firebase-config.js";
+        import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        const logEl = document.getElementById('log');
+        const statusEl = document.getElementById('status');
+
+        function log(msg) {
+            const time = new Date().toLocaleTimeString();
+            logEl.innerText += `[${time}] ${msg}\n`;
+            console.log(msg);
+        }
+
+        async function runTest() {
+            try {
+                log("Starting connectivity test...");
+                log("Database instance loaded.");
+
+                log("Attempting detailed write operation to 'debug_tests' collection...");
+
+                const docRef = await addDoc(collection(db, "debug_tests"), {
+                    test_run: true,
+                    browser_time: new Date().toString(),
+                    timestamp: serverTimestamp()
+                });
+
+                log("------------------------------------------");
+                log("✅ SUCCESS! Data written to Firestore.");
+                log("Document ID: " + docRef.id);
+                log("------------------------------------------");
+                statusEl.innerText = "✅ Connection Successful";
+                statusEl.className = "success";
+
+            } catch (error) {
+                log("------------------------------------------");
+                log("❌ FAILED! Could not write to database.");
+                log("Error Name: " + error.name);
+                log("Error Code: " + error.code);
+                log("Error Message: " + error.message);
+                log("------------------------------------------");
+
+                if (error.code === 'unavailable' || error.message.includes('offline')) {
+                    log("💡 TIP: Check your internet connection.");
+                } else if (error.code === 'permission-denied') {
+                    log("💡 TIP: Check your Firestore Security Rules.");
+                } else {
+                    log("💡 TIP: Check Console (F12) for network errors.");
+                }
+
+                statusEl.innerText = "❌ Connection Failed";
+                statusEl.className = "error";
+                console.error(error);
+            }
+        }
+
+        runTest();
+    </script>
+</body>
+
+</html>
