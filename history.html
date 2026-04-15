@@ -14,12 +14,20 @@
 
 <body>
     <div class="container">
-        <div class="header auth-header">
-            <h2><i class="fas fa-history"></i> History</h2>
-            <a href="dashboard.html" class="btn btn-small">Back to Home</a>
+        <div class="dashboard-header">
+            <h2><i class="fas fa-history" style="color: var(--primary-color);"></i> Transaction History</h2>
+            <a href="dashboard.html" class="btn btn-small btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
         </div>
 
-        <div id="loading" class="text-center">Loading history...</div>
+        <div id="loading" class="helping-loader-container">
+            <div class="help-animation-new">
+                <i class="fas fa-heart floating-item item-1"></i>
+                <i class="fas fa-coins floating-item item-2"></i>
+                <i class="fas fa-star floating-item item-3"></i>
+                <i class="fas fa-hand-holding base-hand"></i>
+            </div>
+            <div class="helping-loader-text">Loading history...</div>
+        </div>
 
         <div id="history-list" class="hidden">
             <!-- Dynamic Content Here -->

@@ -14,12 +14,20 @@
 
 <body>
     <div class="container">
-        <div class="header auth-header">
-            <h2><i class="fas fa-handshake"></i> Transaction Details</h2>
-            <a href="dashboard.html" class="btn btn-small">Back to Dashboard</a>
+        <div class="dashboard-header">
+            <h2><i class="fas fa-file-invoice-dollar" style="color: var(--primary-color);"></i> Transaction Details</h2>
+            <a href="dashboard.html" class="btn btn-small btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
         </div>
 
-        <div id="loading" class="text-center">Loading details...</div>
+        <div id="loading" class="helping-loader-container">
+            <div class="help-animation-new">
+                <i class="fas fa-heart floating-item item-1"></i>
+                <i class="fas fa-coins floating-item item-2"></i>
+                <i class="fas fa-star floating-item item-3"></i>
+                <i class="fas fa-hand-holding base-hand"></i>
+            </div>
+            <div class="helping-loader-text">Loading details...</div>
+        </div>
 
         <div id="details-content" class="hidden">
             <!-- Dynamic Content Here -->
@@ -29,7 +37,7 @@
     <script type="module">
         import { auth, db } from "./firebase-config.js";
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
-        import { ref, get, child, set } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+        import { ref, get, child, set, onValue } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
 
         const urlParams = new URLSearchParams(window.location.search);
         const requestId = urlParams.get('requestId');
@@ -140,6 +148,13 @@
                 `;
             }
 
+            const floatingChatBtn = `
+                <a href="chat.html?requestId=${requestId}" class="floating-chat-btn" title="Open Chat">
+                    <i class="fas fa-comment-dots"></i>
+                    <span id="chat-unread-badge" class="chat-badge hidden">0</span>
+                </a>
+            `;
+
             container.innerHTML = `
                 <div class="profile-card">
                     <span class="role-badge ${roleLabel.includes('Accepted') ? 'role-accepter' : 'role-requester'}">${roleLabel}</span>
@@ -152,24 +167,45 @@
                     <p class="text-muted mb-6" style="margin-top: 0.5rem;">${user.registerNumber}</p>
                     
                     <div class="detail-row">
-                        <strong>Amount</strong>
-                        <span>₹${requestData.amount}</span>
+                        <strong><i class="fas fa-rupee-sign text-muted" style="width: 20px; text-align: center; margin-right: 4px;"></i> Amount</strong>
+                        <span style="font-weight: 700; color: var(--success-color);">₹${requestData.amount}</span>
                     </div>
-                     <div class="detail-row">
-                        <strong>Mobile</strong>
-                        <span><a href="tel:${user.mobile}">${user.mobile}</a></span>
+                     <div class="detail-row" style="align-items: center;">
+                        <strong><i class="fas fa-mobile-alt text-muted" style="width: 20px; text-align: center; margin-right: 4px;"></i> Mobile</strong>
+                        <span><a href="tel:${user.mobile}" class="contact-link"><i class="fas fa-phone-alt"></i> ${user.mobile}</a></span>
                     </div>
                     <div class="detail-row">
-                        <strong>Branch</strong>
+                        <strong><i class="fas fa-code-branch text-muted" style="width: 20px; text-align: center; margin-right: 4px;"></i> Branch</strong>
                         <span>${user.branch || 'N/A'}</span>
                     </div>
                     <div class="detail-row">
-                        <strong>Year</strong>
+                        <strong><i class="fas fa-graduation-cap text-muted" style="width: 20px; text-align: center; margin-right: 4px;"></i> Year</strong>
                         <span>${user.year || 'N/A'} Year</span>
                     </div>
                 </div>
                 ${feedbackHtml}
+                ${floatingChatBtn}
             `;
+
+            // Setup Unread Badge Listener
+            const unreadBadge = document.getElementById('chat-unread-badge');
+            const chatRef = ref(db, `chats/${requestId}`);
+            onValue(chatRef, (snapshot) => {
+                let unreadCount = 0;
+                snapshot.forEach((childSnapshot) => {
+                    const msg = childSnapshot.val();
+                    if (msg.senderId !== currentUser.uid && msg.read !== true) {
+                        unreadCount++;
+                    }
+                });
+                
+                if(unreadCount > 0) {
+                    unreadBadge.innerText = unreadCount > 99 ? '99+' : unreadCount;
+                    unreadBadge.classList.remove('hidden');
+                } else {
+                    unreadBadge.classList.add('hidden');
+                }
+            });
 
             if (!existingFeedback) {
                 // Initialize Star Rating Interaction
